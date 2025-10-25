@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoorStitch - Trusted Tailors Delivered to Your Doorstep</title>
+    <style>
+        :root {
+            --color-primary: #DC143C;
+            --color-primary-hover: #B71C1C;
+            --color-primary-light: #FFE5E9;
+            --color-secondary: #FF6B6B;
+            --color-background: #FFFFFF;
+            --color-surface: #FAFAFA;
+            --color-text: #1A1A1A;
+            --color-text-secondary: #666666;
+            --color-border: rgba(220, 20, 60, 0.2);
+            --color-success: #DC143C;
+            --color-error: #B71C1C;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.08);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--color-surface);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-surface) 100%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .hero-highlight {
+            color: var(--color-primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--color-surface);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-bottom: 60px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--color-background);
+            border-radius: var(--radius-md);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        .step p {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        /* Featured Tailors */
+        .featured-tailors {
+            padding: 80px 0;
+        }
+
+        .tailor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .tailor-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tailor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tailor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .tailor-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .tailor-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-verified {
+            background: rgba(46, 125, 140, 0.1);
+            color: var(--color-primary);
+        }
+
+        .badge-expert {
+            background: rgba(244, 164, 96, 0.2);
+            color: var(--color-secondary);
+        }
+
+        .tailor-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tailor-details {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .tailor-details li {
+            list-style: none;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .tailor-details li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+
+        .tailor-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .availability {
+            font-size: 14px;
+            color: var(--color-success);
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--color-surface);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .feature-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--color-primary);
+        }
+
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: var(--color-text-secondary);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .btn-white:hover {
+            background: var(--color-background);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font-family);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tailor-grid,
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-buttons,
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .steps,
+            .tailor-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Tailor Profile Modal */
+        .profile-modal .modal-content {
+            max-width: 900px;
+            padding: 0;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: white;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .profile-header h2 {
+            margin-bottom: 8px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .profile-body {
+            padding: 32px;
+        }
+
+        .profile-section {
+            margin-bottom: 32px;
+        }
+
+        .profile-section h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .design-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 1px solid var(--color-border);
+        }
+
+        .design-card:hover {
+            transform: scale(1.05);
+        }
+
+        .design-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, #FFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .design-info {
+            padding: 12px;
+            background: var(--color-surface);
+        }
+
+        .design-likes {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .like-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .like-btn.liked {
+            color: var(--color-primary);
+        }
+
+        .request-design-btn {
+            width: 100%;
+            padding: 8px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .request-design-btn:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .reviews-section {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .review-card {
+            background: var(--color-surface);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            margin-bottom: 12px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .review-rating {
+            color: var(--color-secondary);
+        }
+
+        .review-text {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        .write-review-btn {
+            margin-top: 16px;
+        }
+
+        .tailor-card {
+            cursor: pointer;
+        }
+
+        /* Request Modal */
+        .request-status {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-top: 16px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .request-status.pending {
+            background: rgba(244, 164, 96, 0.2);
+            color: var(--color-secondary);
+        }
+
+        .request-status.accepted {
+            background: rgba(220, 20, 60, 0.1);
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                <span>DoorStitch</span>
+            </a>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#tailors">Find Tailors</a>
+                <a href="#features">Features</a>
+                <button class="btn btn-outline" onclick="openModal('tailor')">Join as Tailor</button>
+                <button class="btn btn-primary" onclick="openModal('customer')">Get Started</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1>Your <span class="hero-highlight">Dream Outfit</span> is Just a Few Clicks Away</h1>
+                    <p>Find verified, trusted tailors in your area. Get custom stitching, embroidery, and alterations delivered right to your doorstep.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="openModal('customer')">Find a Tailor</button>
+                        <button class="btn btn-outline" onclick="openModal('tailor')">Become a Tailor</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/images/134902446/6b1b9dd5-397c-476a-a584-1f383710af5a/DoorStitch-logo.jpg" alt="DoorStitch - Trusted Tailors">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get your perfect outfit in 4 simple steps</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Find a Tailor</h3>
+                    <p>Browse verified tailors in your area. Filter by expertise, ratings, and availability.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Send Design</h3>
+                    <p>Share your design ideas and measurements directly through the app.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Track Progress</h3>
+                    <p>Get real-time updates on your order's stitching and embroidery progress.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Doorstep Delivery</h3>
+                    <p>Receive your perfectly tailored outfit at your doorstep via our trusted partners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tailors -->
+    <section id="tailors" class="featured-tailors">
+        <div class="container">
+            <h2 class="section-title">Featured Tailors</h2>
+            <p class="section-subtitle">Verified experts ready to bring your designs to life</p>
+            <div class="tailor-grid">
+                <div class="tailor-card" onclick="openTailorProfile('nagalaxmi')">
+                    <div class="tailor-header">
+                        <div class="tailor-info">
+                            <h3>D. Nagalaxmi</h3>
+                            <div class="tailor-rating">⭐ 5.0 (124 reviews)</div>
+                        </div>
+                    </div>
+                    <div class="tailor-badges">
+                        <span class="badge badge-verified">Verified</span>
+                        <span class="badge badge-expert">Expert</span>
+                    </div>
+                    <ul class="tailor-details">
+                        <li>Can stitch frocks, blouses, chudidars</li>
+                        <li>Specializes in embroidery work</li>
+                        <li>Max time: 1-2 days</li>
+                        <li>L.B. Nagar, Hyderabad</li>
+                    </ul>
+                    <div class="tailor-footer">
+                        <span class="availability">Available for 2 orders</span>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openTailorProfile('nagalaxmi')">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="tailor-card" onclick="openTailorProfile('gopi')">
+                    <div class="tailor-header">
+                        <div class="tailor-info">
+                            <h3>GopiKrishnan</h3>
+                            <div class="tailor-rating">⭐ 5.0 (98 reviews)</div>
+                        </div>
+                    </div>
+                    <div class="tailor-badges">
+                        <span class="badge badge-verified">Verified</span>
+                        <span class="badge badge-expert">Fast Stitching</span>
+                    </div>
+                    <ul class="tailor-details">
+                        <li>Men & women's clothing expert</li>
+                        <li>Can stitch blouse designs</li>
+                        <li>Express service available (2 hours)</li>
+                        <li>Banjara Hills, Hyderabad</li>
+                    </ul>
+                    <div class="tailor-footer">
+                        <span class="availability">Available for 3 orders</span>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openTailorProfile('gopi')">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="tailor-card" onclick="openTailorProfile('shalini')">
+                    <div class="tailor-header">
+                        <div class="tailor-info">
+                            <h3>Shalini Reddy</h3>
+                            <div class="tailor-rating">⭐ 5.0 (156 reviews)</div>
+                        </div>
+                    </div>
+                    <div class="tailor-badges">
+                        <span class="badge badge-verified">Verified</span>
+                        <span class="badge badge-expert">Expert</span>
+                    </div>
+                    <ul class="tailor-details">
+                        <li>Party wear specialist</li>
+                        <li>Designer blouses & embroidery</li>
+                        <li>Max time: 2-3 days</li>
+                        <li>Jubilee Hills, Hyderabad</li>
+                    </ul>
+                    <div class="tailor-footer">
+                        <span class="availability">Available for 1 order</span>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openTailorProfile('shalini')">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose DoorStitch?</h2>
+            <p class="section-subtitle">Everything you need for the perfect tailoring experience</p>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                        </svg>
+                    </div>
+                    <h3>Verified Tailors</h3>
+                    <p>All tailors are verified with portfolios, ratings, and reviews for your peace of mind.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Track your order status from stitching to delivery with live updates.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Safe and secure payment options with transparent pricing and no hidden charges.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Doorstep Service</h3>
+                    <p>Convenient pickup and delivery right to your doorstep by trusted partners.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Custom Embroidery</h3>
+                    <p>Access specialized embroidery and custom design services for unique outfits.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Perfect Fit Guaranteed</h3>
+                    <p>Every woman, every shape - tailored perfectly to your measurements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Your Dream Outfit?</h2>
+            <p>Join thousands of happy customers who found their perfect tailor through DoorStitch</p>
+            <div class="cta-buttons">
+                <button class="btn btn-white" onclick="openModal('customer')">Find a Tailor Now</button>
+                <button class="btn btn-outline-white" onclick="openModal('tailor')">Join as a Tailor</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DoorStitch</h4>
+                    <p>Trusted tailors delivered to your doorstep. Making custom clothing accessible to everyone.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#tailors">Find Tailors</a>
+                    <a href="#features">Features</a>
+                    <a href="#" onclick="openModal('customer')">Get Started</a>
+                </div>
+                <div class="footer-section">
+                    <h4>For Tailors</h4>
+                    <a href="#" onclick="openModal('tailor')">Join DoorStitch</a>
+                    <a href="#">Tailor Benefits</a>
+                    <a href="#">How to Register</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Hyderabad, Telangana</p>
+                    <p>support@doorstitch.com</p>
+                    <p>+91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DoorStitch. Created by Anjana Sathwika Reddy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Customer Registration Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Customer Registration</h2>
+                <button class="close-modal" onclick="closeModal('customer')">&times;</button>
+            </div>
+            <form id="customerForm" onsubmit="handleCustomerSubmit(event)">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Address *</label>
+                    <textarea id="customerAddress" required placeholder="Enter your complete address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="customerCity">City *</label>
+                    <input type="text" id="customerCity" required placeholder="Hyderabad">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Register & Find Tailors</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tailor Profile Modal -->
+    <div id="tailorProfileModal" class="modal profile-modal">
+        <div class="modal-content">
+            <div class="profile-header">
+                <div>
+                    <h2 id="profileTailorName">D. Nagalaxmi</h2>
+                    <div class="tailor-rating">⭐ <span id="profileRating">5.0</span> (<span id="profileReviewCount">124</span> reviews)</div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-number" id="profileOrders">156</div>
+                            <div class="stat-label">Orders</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="profileLikes">892</div>
+                            <div class="stat-label">Likes</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="profileExperience">8</div>
+                            <div class="stat-label">Years</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="close-modal" onclick="closeModal('profile')" style="color: white;">&times;</button>
+            </div>
+            <div class="profile-body">
+                <!-- Portfolio Section -->
+                <div class="profile-section">
+                    <h3>Portfolio & Designs</h3>
+                    <div class="design-grid" id="designGrid">
+                        <!-- Designs will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="profile-section">
+                    <h3>Customer Reviews</h3>
+                    <div class="reviews-section" id="reviewsSection">
+                        <!-- Reviews will be loaded here -->
+                    </div>
+                    <button class="btn btn-outline btn-full write-review-btn" onclick="openWriteReview()">Write a Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Request Modal -->
+    <div id="designRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request This Design</h2>
+                <button class="close-modal" onclick="closeModal('designRequest')">&times;</button>
+            </div>
+            <div id="requestForm">
+                <p>You're requesting: <strong id="requestDesignName"></strong></p>
+                <p>Tailor: <strong id="requestTailorName"></strong></p>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="requestNotes" placeholder="Any specific requirements or customizations..."></textarea>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="submitDesignRequest()">Send Request to Tailor</button>
+                <div id="requestStatus" class="request-status hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Write Review Modal -->
+    <div id="writeReviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Write a Review</h2>
+                <button class="close-modal" onclick="closeModal('writeReview')">&times;</button>
+            </div>
+            <form onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>Rating *</label>
+                    <select id="reviewRating" required>
+                        <option value="">Select rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ Very Good</option>
+                        <option value="3">⭐⭐⭐ Good</option>
+                        <option value="2">⭐⭐ Fair</option>
+                        <option value="1">⭐ Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Review *</label>
+                    <textarea id="reviewText" required placeholder="Share your experience with this tailor..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tailor Registration Modal -->
+    <div id="tailorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tailor Registration</h2>
+                <button class="close-modal" onclick="closeModal('tailor')">&times;</button>
+            </div>
+            <form id="tailorForm" onsubmit="handleTailorSubmit(event)">
+                <div class="form-group">
+                    <label for="tailorName">Full Name *</label>
+                    <input type="text" id="tailorName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="tailorPhone">Phone Number *</label>
+                    <input type="tel" id="tailorPhone" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label for="tailorAddress">Workshop Address *</label>
+                    <textarea id="tailorAddress" required placeholder="Enter your workshop address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="tailorExperience">Years of Experience *</label>
+                    <input type="number" id="tailorExperience" required min="0" placeholder="5">
+                </div>
+                <div class="form-group">
+                    <label for="tailorExpertise">Expertise Level *</label>
+                    <select id="tailorExpertise" required>
+                        <option value="">Select expertise level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="expert">Expert</option>
+                        <option value="master">Master</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tailorSpecialization">Specialization *</label>
+                    <textarea id="tailorSpecialization" required placeholder="E.g., Blouses, frocks, embroidery, party wear, men's clothing"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="tailorIntro">Short Introduction *</label>
+                    <textarea id="tailorIntro" required placeholder="Tell customers about yourself and your work..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for tailors
+        const tailorData = {
+            nagalaxmi: {
+                name: 'D. Nagalaxmi',
+                rating: 5.0,
+                reviews: 124,
+                orders: 156,
+                likes: 892,
+                experience: 8,
+                designs: [
+                    { id: 1, name: 'Designer Blouse - Red Embroidery', likes: 145, image: null },
+                    { id: 2, name: 'Traditional Lehenga', likes: 203, image: null },
+                    { id: 3, name: 'Party Wear Frock', likes: 98, image: null },
+                    { id: 4, name: 'Wedding Blouse Design', likes: 276, image: null },
+                    { id: 5, name: 'Chudidhar with Embroidery', likes: 167, image: null },
+                    { id: 6, name: 'Silk Saree Blouse', likes: 189, image: null }
+                ],
+                customerReviews: [
+                    { name: 'Priya Sharma', rating: 5, text: 'Excellent work! The embroidery was perfect and delivered on time.' },
+                    { name: 'Anjali Reddy', rating: 5, text: 'Very talented tailor. Highly recommend for party wear.' },
+                    { name: 'Kavitha M', rating: 5, text: 'Amazing attention to detail. Will definitely order again!' }
+                ]
+            },
+            gopi: {
+                name: 'GopiKrishnan',
+                rating: 5.0,
+                reviews: 98,
+                orders: 132,
+                likes: 654,
+                experience: 12,
+                designs: [
+                    { id: 7, name: 'Men\'s Shirt - Custom Fit', likes: 87, image: null },
+                    { id: 8, name: 'Women\'s Kurti Design', likes: 134, image: null },
+                    { id: 9, name: 'Formal Blazer', likes: 76, image: null },
+                    { id: 10, name: 'Express Blouse (2 hours)', likes: 198, image: null },
+                    { id: 11, name: 'Designer Kurta', likes: 112, image: null },
+                    { id: 12, name: 'Wedding Sherwani', likes: 156, image: null }
+                ],
+                customerReviews: [
+                    { name: 'Rajesh Kumar', rating: 5, text: 'Super fast service! Got my shirt stitched in just 2 hours.' },
+                    { name: 'Divya Lakshmi', rating: 5, text: 'Perfect fit every time. Very professional.' },
+                    { name: 'Srinivas P', rating: 4, text: 'Good quality work. Reasonable pricing.' }
+                ]
+            },
+            shalini: {
+                name: 'Shalini Reddy',
+                rating: 5.0,
+                reviews: 156,
+                orders: 189,
+                likes: 1024,
+                experience: 10,
+                designs: [
+                    { id: 13, name: 'Bridal Blouse - Heavy Work', likes: 312, image: null },
+                    { id: 14, name: 'Party Wear Lehenga', likes: 267, image: null },
+                    { id: 15, name: 'Designer Anarkali', likes: 189, image: null },
+                    { id: 16, name: 'Velvet Blouse with Sequins', likes: 234, image: null },
+                    { id: 17, name: 'Reception Wear Gown', likes: 298, image: null },
+                    { id: 18, name: 'Saree Blouse - Mirror Work', likes: 176, image: null }
+                ],
+                customerReviews: [
+                    { name: 'Meera Joshi', rating: 5, text: 'Best tailor in Hyderabad for party wear! Worth every penny.' },
+                    { name: 'Lakshmi Devi', rating: 5, text: 'Stunning bridal work. My wedding blouse was perfect!' },
+                    { name: 'Swathi Reddy', rating: 5, text: 'Highly skilled in heavy embroidery work. Excellent!' }
+                ]
+            }
+        };
+
+        let currentTailor = null;
+        let currentDesign = null;
+        let likedDesigns = new Set();
+
+        function openModal(type) {
+            if (type === 'customer') {
+                document.getElementById('customerModal').classList.add('active');
+            } else if (type === 'tailor') {
+                document.getElementById('tailorModal').classList.add('active');
+            } else if (type === 'profile') {
+                document.getElementById('tailorProfileModal').classList.add('active');
+            } else if (type === 'designRequest') {
+                document.getElementById('designRequestModal').classList.add('active');
+            } else if (type === 'writeReview') {
+                document.getElementById('writeReviewModal').classList.add('active');
+            }
+        }
+
+        function closeModal(type) {
+            if (type === 'customer') {
+                document.getElementById('customerModal').classList.remove('active');
+            } else if (type === 'tailor') {
+                document.getElementById('tailorModal').classList.remove('active');
+            } else if (type === 'profile') {
+                document.getElementById('tailorProfileModal').classList.remove('active');
+            } else if (type === 'designRequest') {
+                document.getElementById('designRequestModal').classList.remove('active');
+            } else if (type === 'writeReview') {
+                document.getElementById('writeReviewModal').classList.remove('active');
+            }
+        }
+
+        function openTailorProfile(tailorId) {
+            currentTailor = tailorId;
+            const tailor = tailorData[tailorId];
+            
+            // Update profile header
+            document.getElementById('profileTailorName').textContent = tailor.name;
+            document.getElementById('profileRating').textContent = tailor.rating;
+            document.getElementById('profileReviewCount').textContent = tailor.reviews;
+            document.getElementById('profileOrders').textContent = tailor.orders;
+            document.getElementById('profileLikes').textContent = tailor.likes;
+            document.getElementById('profileExperience').textContent = tailor.experience;
+            
+            // Load designs
+            const designGrid = document.getElementById('designGrid');
+            designGrid.innerHTML = tailor.designs.map(design => `
+                <div class="design-card">
+                    <div class="design-image">${design.name}</div>
+                    <div class="design-info">
+                        <div class="design-likes">
+                            <button class="like-btn ${likedDesigns.has(design.id) ? 'liked' : ''}" onclick="toggleLike(event, ${design.id})">
+                                ${likedDesigns.has(design.id) ? '❤️' : '🤍'}
+                            </button>
+                            <span id="likes-${design.id}">${design.likes}</span> likes
+                        </div>
+                        <button class="request-design-btn" onclick="openDesignRequest(${design.id}, '${design.name}')">Request This Design</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Load reviews
+            const reviewsSection = document.getElementById('reviewsSection');
+            reviewsSection.innerHTML = tailor.customerReviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">${review.name}</span>
+                        <span class="review-rating">${'⭐'.repeat(review.rating)}</span>
+                    </div>
+                    <p class="review-text">${review.text}</p>
+                </div>
+            `).join('');
+            
+            openModal('profile');
+        }
+
+        function toggleLike(event, designId) {
+            event.stopPropagation();
+            const likesElement = document.getElementById(`likes-${designId}`);
+            const currentLikes = parseInt(likesElement.textContent);
+            
+            if (likedDesigns.has(designId)) {
+                likedDesigns.delete(designId);
+                likesElement.textContent = currentLikes - 1;
+                event.target.textContent = '🤍';
+                event.target.classList.remove('liked');
+            } else {
+                likedDesigns.add(designId);
+                likesElement.textContent = currentLikes + 1;
+                event.target.textContent = '❤️';
+                event.target.classList.add('liked');
+            }
+        }
+
+        function openDesignRequest(designId, designName) {
+            currentDesign = designId;
+            const tailor = tailorData[currentTailor];
+            document.getElementById('requestDesignName').textContent = designName;
+            document.getElementById('requestTailorName').textContent = tailor.name;
+            document.getElementById('requestStatus').classList.add('hidden');
+            openModal('designRequest');
+        }
+
+        function submitDesignRequest() {
+            const notes = document.getElementById('requestNotes').value;
+            const statusDiv = document.getElementById('requestStatus');
+            
+            // Show pending status
+            statusDiv.textContent = '⏳ Request sent to tailor. Waiting for approval...';
+            statusDiv.className = 'request-status pending';
+            statusDiv.classList.remove('hidden');
+            
+            // Simulate tailor acceptance after 3 seconds
+            setTimeout(() => {
+                statusDiv.textContent = '✅ Tailor accepted your request! DoorStitch team notified. We will pick up your cloth soon.';
+                statusDiv.className = 'request-status accepted';
+                
+                // In real implementation, this would trigger:
+                // 1. Notification to tailor
+                // 2. If accepted, notification to DoorStitch admin
+                // 3. Schedule pickup from customer
+                // 4. Deliver to tailor
+                // 5. Track stitching progress
+                // 6. Pickup from tailor and deliver to customer
+                
+                alert('🎉 Request Accepted!\n\nThe tailor has accepted your design request.\n\nNext Steps:\n1. DoorStitch team will contact you to schedule cloth pickup\n2. We will deliver the cloth to the tailor\n3. You can track stitching progress in real-time\n4. Once complete, we will deliver it back to you\n\nYou will receive SMS/WhatsApp updates at each step!');
+                
+                setTimeout(() => {
+                    closeModal('designRequest');
+                    document.getElementById('requestNotes').value = '';
+                }, 2000);
+            }, 3000);
+        }
+
+        function openWriteReview() {
+            openModal('writeReview');
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+            
+            alert(`Thank you for your review!\n\nRating: ${rating} stars\nReview: ${text}\n\nYour review has been submitted and will be visible to other customers.`);
+            
+            closeModal('writeReview');
+            document.getElementById('reviewRating').value = '';
+            document.getElementById('reviewText').value = '';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        function handleCustomerSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const city = document.getElementById('customerCity').value;
+
+            alert(`Thank you for registering, ${name}! 🎉\n\nYour account has been created successfully. In a real implementation, you would now be redirected to browse tailors in ${city}.\n\nPhone: ${phone}\nAddress: ${address}`);
+            
+            closeModal('customer');
+            document.getElementById('customerForm').reset();
+        }
+
+        function handleTailorSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('tailorName').value;
+            const phone = document.getElementById('tailorPhone').value;
+            const experience = document.getElementById('tailorExperience').value;
+
+            alert(`Thank you for applying, ${name}! 🎉\n\nYour application has been submitted successfully. Our team will review your profile and contact you within 24-48 hours.\n\nPhone: ${phone}\nExperience: ${experience} years\n\nWe're excited to have you join the DoorStitch community!`);
+            
+            closeModal('tailor');
+            document.getElementById('tailorForm').reset();
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
